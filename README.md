@@ -1,10 +1,10 @@
-# BusyBee
+w# BusyBee
 
 *BusyBee* is a [Kanboard](https://kanboard.org) plugin that adds one-click questions about your projects, tasks, and subtasks, such as "What's being worked on?", "What is late?", "What is blocked?" to the top of Kanboard's dashboard pages.
 
-Clients, stakeholders, and executives often ask the same questions every week and shouldn't have to build a filter to get an answer. With *BusyBee*, every question is a button (with a current count), and clicking it opens the answer.
+Clients, stakeholders, and executives often ask the same questions every week and shouldn't have to build a filter to get an answer. With *BusyBee*, every question is a button (with a current answer count), and clicking it opens the answer.
 
-If [SortaFolders](https://github.com/christefano/SortaFolders), a plugin that sorts projects into folders, is installed, the same question buttons also show at the top of its *My folders* page.
+If [SortaFolders](https://github.com/christefano/SortaFolders), a plugin that sorts projects into folders, is installed, the same question buttons also show at the top of its *My folders* page. BusyBee's questions also appear in [KanDo](https://github.com/christefano/KanDo) (a command modal for Kanboard) if KanDo is installed.
 
 
 ## Screenshot
@@ -16,7 +16,7 @@ If [SortaFolders](https://github.com/christefano/SortaFolders), a plugin that so
 
 ## Quick start
 
-1. Copy the `BusyBee` folder into Kanboard's `plugins/` directory.
+1. Copy `BusyBee` into Kanboard's `plugins/` directory.
 2. Reload PHP-FPM if OPcache is on and a changed file doesn't show up, since OPcache can serve the old copy for a few minutes.
 3. Open the dashboard. BusyBee's questions show at the top of the Overview page.
 4. Optionally turn specific questions on and off and choose the icons shown next to questions and answers under *Settings -> BusyBee*.
@@ -40,6 +40,11 @@ Each button shows a live count of possible answers to the question inside the bu
 | What has not moved in 30 days? | Open tasks whose last move is more than 30 days old (the creation date counts when a task never moved) |
 | What changed this week? | Tasks created plus tasks closed in the last 7 days. A task that was both shows twice |
 | What's being worked on? | Tasks changed in the last 30 days with newest first. Changes include an edit, a move, a new comment, a subtask, an attached file, or closing the task |
+
+
+## Hiding the questions
+
+Check *Hide the questions* at the top of *Settings -> BusyBee* to hide the buttons on every page. The questions that are checked stay available as actions in [KanDo](https://github.com/christefano/KanDo) (a command modal for Kanboard) if KanDo is installed.
 
 
 ## Where they show
@@ -92,7 +97,7 @@ Click an open question again to close it.
 
 ## Settings
 
-Settings are in *Settings -> BusyBee*, which only an admin can open, and "Display questions" has a checkbox for each question, a one-line description, and a "Shown on" line that lists the pages it appears on. Uncheck a question to hide that question everywhere, or uncheck every question to hide the BusyBee questions bar completely.
+Settings are in *Settings -> BusyBee*, which only an admin can open, and "Questions" has a "Hide the questions" checkbox at the top, then a checkbox for each question, a one-line description, and a "Shown on" line that lists the pages it appears on. Uncheck a question to hide that question everywhere, or uncheck every question to hide the BusyBee questions bar completely.
 
 "Show BusyBee icons" is on by default. Uncheck it to hide the icon in front of the questions and the icon in front of an answer.
 
@@ -115,10 +120,17 @@ The page URL is `?controller=SettingsController&action=index&plugin=BusyBee`. Th
 
 BusyBee works with several other plugins by the same author:
 
-- [NotifyMe](https://github.com/christefano/NotifyMe) emails you about your own actions in a project, adds a vacation mode, notifies users of failed login attempts and gives admins control of how many notifications are shown in the Notifications menu. Its email footer uses NotKanboard's name when both are installed.
-- [NotKanboard](https://github.com/christefano/NotKanboard) helps whitelabel Kanboard and replaces "Kanboard" in page titles, outgoing emails, and a few other places with your own product name.
-- [SortaFolders](https://github.com/christefano/SortaFolders) sorts projects into folders. Kanboard doesn't let you group projects together or classify a project by putting it in another project, so *SortaFolders* adds nestable folders up to 5 levels deep and a dedicated *My folders* page on your dashboard that lists your projects by folder.
-- [TagAlong](https://github.com/christefano/TagAlong) supercharges Kanboard email support by filtering autoreplies, email signatures, and quoted text from incoming mail, points Reply-To to the reply-by-email address and adds a reply token to email subjects, so replies become task comments through [Mailmagik](https://github.com/creecros/Mailmagik/).
+- [CommentTater](https://github.com/christefano/CommentTater) lets you update a task's fields while posting a comment and allow comments with task changes but without any text. [HmmYeah](https://github.com/christefano/HmmYeah) converts its *Update task* form's task time and estimates, too.
+- [DraftPunk](https://github.com/christefano/DraftPunk) is a Kanboard CMS that adds a home page and nested pages. Pages can be public or limited to logged-in users, groups, and projects, have their own URLs and revision histories, and can be locked from edits or archived (unpublished).
+- [FetchQuest](https://github.com/christefano/FetchQuest) makes Kanboard pages load faster using prefetch. Hover over a link to invisibly fetch the page in the background, and click the link to swap it in without a full reload.
+- [HmmYeah](https://github.com/christefano/HmmYeah) lets you enter task time and estimates as hours and minutes. By default, Kanboard uses decimal hours, and *HmmYeah* converts time entries entered as `1h 25m` or `1:25` into `1.42` on the fly.
+- [KanDo](https://github.com/christefano/KanDo) adds a command modal to Kanboard. Press Cmd-K / Ctrl-K to open KanDo, type a few letters to find tasks, projects, and pages. Other plugins (like [SortaFolders](https://github.com/christefano/SortaFolders) and [TimeLord](https://github.com/christefano/TimeLord)) can add their own commands.
+- [LoveTheme](https://github.com/christefano/LoveTheme) is an appearance switcher that brings a variety of modern layouts and themes to Kanboard. It also adds support for custom favicons, site logos, and login page styling, and it has a [Customizer](https://github.com/creecros/Customizer) import option, too.
+- [NotifyMe](https://github.com/christefano/NotifyMe) emails you about your own actions in a project, adds a vacation mode, notifies users of failed login attempts, and gives admins control of how many notifications are shown in the Notifications menu.
+- [NotKanboard](https://github.com/christefano/NotKanboard) helps whitelabel Kanboard with your own product name. It replaces “Kanboard” in page titles, outgoing emails, and a few other places with whatever custom string you set in NotKanboard’s config.php file.
+- [SortaFolders](https://github.com/christefano/SortaFolders) lets admins and project managers sort projects into folders, add folder notes and descriptions, set a global folder icon, change the term used for "Folders" to Portfolios, Project groups, Spaces, etc., and grant access to users and groups who are in a project to other projects in the same folder.
+- [TagAlong](https://github.com/christefano/TagAlong) extends [Mailmagik](https://github.com/creecros/Mailmagik) and groups every email about one task into one email thread, points Reply-To to the reply-by-email address, allows Kanboard admins to customize the email subject format, and can filter autoreplies (like out-of-office messages), email signatures, and quoted text out of incoming emails.
+- [TimeLord](https://github.com/christefano/TimeLord) lets you log time on tasks without leaving the current page. Use its modal dialog to find a task and enter time and estimates. You can also undo an entry and see what you logged lately. [KanDo](https://github.com/christefano/KanDo) adds TimeLord's actions to its command modal.
 
 
 ## Compatibility

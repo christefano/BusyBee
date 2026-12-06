@@ -17,6 +17,7 @@ class SettingsController extends BaseController
         $this->response->html($this->helper->layout->config('BusyBee:settings/index', array(
             'title' => t('Settings').' &gt; BusyBee',
             'questions' => $questions,
+            'hide_bar' => $this->helper->busyBee->barHidden(),
             'icons_on' => $this->helper->busyBee->iconsEnabled(),
             'question_icon' => $this->helper->busyBee->iconKey('question'),
             'answer_icon' => $this->helper->busyBee->iconKey('answer'),
@@ -35,6 +36,7 @@ class SettingsController extends BaseController
             $asks[BusyBeeHelper::ASK_KEY.'_'.$question] = empty($values['ask_'.$question]) ? '0' : '1';
         }
 
+        $asks[BusyBeeHelper::HIDE_KEY] = empty($values['hide_bar']) ? '0' : '1';
         $asks[BusyBeeHelper::ICONS_KEY] = empty($values['icons']) ? '0' : '1';
 
         foreach (array('question' => array(BusyBeeHelper::QUESTION_ICON_KEY, BusyBeeHelper::questionIcons()), 'answer' => array(BusyBeeHelper::ANSWER_ICON_KEY, BusyBeeHelper::answerIcons())) as $which => $pair) {

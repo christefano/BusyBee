@@ -22,8 +22,13 @@ $bee = $icons ? $this->busyBee->icon('question') : '';
 $answerIcon = $icons ? $this->busyBee->icon('answer') : '';
 ?>
 <div class="busybee">
+    <?php if (empty($ask['hide_bar'])): ?>
     <div class="busybee-bar" role="group" aria-label="<?= $this->busyBee->t('Questions') ?>">
-        <?= $bee ?>
+        <?php if ($bee !== ''): ?>
+            <details class="busybee-toggle" open>
+                <summary aria-label="<?= $this->text->e($this->busyBee->t('Toggle questions')) ?>"><?= $bee ?></summary>
+            </details>
+        <?php endif ?>
         <div class="busybee-items">
         <?php foreach ($questions as $key => $label): ?>
             <?php $params = array_merge($url_params, array('ask' => $asked === $key ? null : $key)) ?>
@@ -36,9 +41,13 @@ $answerIcon = $icons ? $this->busyBee->icon('answer') : '';
         <?php endforeach ?>
         </div>
     </div>
+    <?php endif ?>
 
     <?php if ($asked !== ''): ?>
         <div class="busybee-panel">
+            <?php if (! empty($ask['hide_bar'])): ?>
+                <p class="busybee-close"><a href="<?= $this->url->href($askController, $askAction, array_merge($url_params, array('ask' => null))) ?>"><?= t('Close') ?></a></p>
+            <?php endif ?>
             <?php if ($asked === 'load'): ?>
                 <?php $people = $ask['people'] ?>
                 <?php $top = null ?>

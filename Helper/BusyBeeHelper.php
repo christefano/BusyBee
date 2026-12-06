@@ -12,6 +12,7 @@ use Kanboard\Core\Base;
 class BusyBeeHelper extends Base
 {
     const ASK_KEY = 'busybee_ask';  // prefix of the per-question keys, busybee_ask_<question>
+    const HIDE_KEY = 'busybee_hide_bar';  // 1 hides the question bar. The questions stay reachable by link (ask=<key>), for KanDo's actions
     const ICONS_KEY = 'busybee_icons';  // 1 (the default) shows the question and answer icons, 0 hides them
     const QUESTION_ICON_KEY = 'busybee_question_icon';  // one of questionIcons(), 'question-circle-o' by default
     const ANSWER_ICON_KEY = 'busybee_answer_icon';  // one of answerIcons(), 'check-circle-o' by default
@@ -364,6 +365,23 @@ class BusyBeeHelper extends Base
     }
 
     /**
+     * Whether the question bar is hidden. Off until an admin turns it on. A hidden bar still answers a question asked by link
+     * (KanDo's actions use those), it only leaves out the buttons.
+     */
+    public function barHidden()
+    {
+        return (string) $this->configModel->get(self::HIDE_KEY, '0') === '1';
+    }
+
+    /**
+     * The address of one question's answer on the Overview page, for a link from outside the bar (KanDo's actions).
+     */
+    public function questionUrl($key)
+    {
+        return $this->helper->url->to('DashboardController', 'show', array('ask' => $key));
+    }
+
+    /**
      * The keys of the questions that show, in button order. Empty when every question is off, which hides the bar.
      */
     public function enabledQuestions()
@@ -431,7 +449,10 @@ class BusyBeeHelper extends Base
     {
         $questions = $this->questions($page);
 
-        if (empty($questions)) {
+        $hidden = $this->barHidden();
+
+        // With the bar hidden there is nothing to show until a question is asked by link.
+        if (empty($questions) || ($hidden && ! in_array($this->request->getStringParam('ask'), $questions, true))) {
             return null;
         }
 
@@ -439,7 +460,10 @@ class BusyBeeHelper extends Base
             $scope[$id] = (is_array($project) ? $project : array()) + array('name' => '', 'sf_path' => '');
         }
 
-        return $this->busyBeeAnswerModel->build($scope, $questions, $this->request->getStringParam('ask'), is_array($mine) ? $mine : null, (int) $this->userSession->getId(), $this->request->getIntegerParam('ask_page', 1));
+        $ask = $this->busyBeeAnswerModel->build($scope, $questions, $this->request->getStringParam('ask'), is_array($mine) ? $mine : null, (int) $this->userSession->getId(), $this->request->getIntegerParam('ask_page', 1));
+        $ask['hide_bar'] = $hidden;
+
+        return $ask;
     }
 
     /**

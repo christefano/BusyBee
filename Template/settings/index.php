@@ -6,7 +6,12 @@
     <?= $this->form->csrf() ?>
 
     <fieldset>
-        <legend><?= $this->busyBee->t('Display questions') ?></legend>
+        <legend><?= $this->busyBee->t('Questions') ?></legend>
+        <label>
+            <input type="checkbox" name="hide_bar" value="1" <?= $hide_bar ? 'checked' : '' ?>>
+            <?= $this->busyBee->t('Hide the questions') ?>
+        </label>
+        <p class="form-help"><?= $this->busyBee->t('Hides the question buttons on every page. The questions checked below are still available as actions in KanDo, if KanDo is installed.') ?></p>
         <p class="form-help"><?= $this->busyBee->t('The buttons above the Overview, My projects, My tasks, and My subtasks pages. Clear a box to hide that question, or clear every box to hide the bar.') ?></p>
         <?php foreach ($questions as $key => $text): ?>
             <label>

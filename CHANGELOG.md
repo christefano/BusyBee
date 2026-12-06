@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.4
+
+- Tested up to Kanboard 1.2.58.
+- Updated README's *Other plugins* section with descriptions and links for [DraftPunk](https://github.com/christefano/DraftPunk), [KanDo](https://github.com/christefano/HmmYeah), [KanDo](https://github.com/christefano/KanDo), [LoveTheme](https://github.com/christefano/LoveTheme), and [TimeLord](https://github.com/christefano/TimeLord).
+- The question bar now remembers per browser whether it's expanded or collapsed.
+
+## v1.0.3
+
+- Tested with Kanboard 1.2.55.
+- Added a "Hide the questions" checkbox at the top of the settings page. It hides the question buttons on every page.
+- Renamed the "Display questions" box on the settings page to "Questions".
+- With [KanDo](https://github.com/christefano/KanDo) installed, each question that is turned on is also an action in its command palette. An action opens the answer on the Overview page, even when the buttons are hidden. Admins also have a "BusyBee settings" action.
+- The Close link sits on the same line as the answer when the questions are hidden.
+- Text in the answer tables is the same size as the text around it. Kanboard shrinks tables to 90%, and the project line under a task title was smaller still.
+
+## v1.0.2
+
+- Click the BusyBee icon to hide or reveal the question bubbles.
+
 ## v1.0.1
 
 - Added screenshots.

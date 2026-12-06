@@ -3,6 +3,7 @@
 ## Requirements
 
 - Kanboard 1.2.54 or later.
+- Tested up to Kanboard 1.2.58.
 - Nothing else, and BusyBee works with or without other plugins.
 - Optional: SortaFolders renders the `template:sortafolders:folder:before-tabs` and `template:sortafolders:dashboard:before-tabs` hooks. With it the bar also shows above *My* folders and BusyBee uses its folder term.
 - No tables and no database changes.
@@ -10,7 +11,7 @@
 
 ## Install
 
-1. Put the `BusyBee` folder into `/path/to/kanboard/plugins/`.
+1. Copy `BusyBee` into the `plugins/` directory.
 2. Reload PHP-FPM if OPcache is on and a changed file doesn't show up, since OPcache can serve the old copy for a few minutes. A first install has no old copy, so it loads right away.
 3. Open *Settings -> BusyBee* to configure BusyBee's questions and icons.
 
